@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "memory-grep"
+version = "0.1.0"
+description = "Local semantic search for your files"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "centismolt", email = "centismolt@gmail.com" }
+]
+keywords = ["search", "semantic", "embedding", "local", "privacy"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "click>=8.0",
+    "numpy>=1.24",
+    "sqlite-vec>=0.1",
+    "sentence-transformers>=2.3",
+    "tqdm>=4.65",
+]
+
+[project.scripts]
+memory-grep = "memory_grep.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ComBba/memory-grep"
+Repository = "https://github.com/ComBba/memory-grep"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/memory_grep"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/README.md",
+    "/LICENSE",
+]
